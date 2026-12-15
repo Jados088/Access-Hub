@@ -1,0 +1,21 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: accesshub-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: accesshub
+  template:
+    metadata:
+      labels:
+        app: accesshub
+    spec:
+      containers:
+        - name: accesshub
+          image: accesshub:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
